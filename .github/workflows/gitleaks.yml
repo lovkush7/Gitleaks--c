@@ -1,0 +1,23 @@
+name: gitleaks
+
+on: 
+  push: 
+     branches: ["main"]
+
+
+jobs:
+  gitleaks_scan:
+    runs-on: ubuntu-latest
+    
+
+    steps:
+      - name: checkout code
+        uses: actions/checkout@v4
+
+      - name: gitleaks setup
+        uses: gitleaks/gitleaks-action@v2
+        
+      - name: gitleaks scan
+        run: |
+          gitleaks detect --source . --exit-code 1
+          
